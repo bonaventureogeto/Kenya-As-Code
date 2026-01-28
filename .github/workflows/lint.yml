@@ -1,0 +1,26 @@
+name: Kenya Lint & Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-nation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Validate Integrity
+        run: |
+          echo "🔍 Checking for corruption in manifests..."
+          # Fake validation script
+          grep -r "ghost-worker" . && exit 1 || echo "No ghost workers found."
+          echo "📏 Linting public service standards..."
+          ls -R manifesto/
+          echo "✅ Integrity check passed."
+
+      - name: Success Message
+        run: echo "✅ Kenya builds successfully! Ready for deployment (Gazetting)."
